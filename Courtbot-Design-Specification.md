@@ -1,5 +1,3 @@
-### Design of the Application
-
 This courtbot application exists to assist people who need to attend court. It provides timely reminders that help people get to court at the correct time. It may be helpful, if anyone has questions about this document, to edit it, place your questions in the document, save that and create a pull-request from it. Responses can then be made in the pull-request or in the main document.
 
 The courtbot application has three main functions:

@@ -42,22 +42,41 @@ We can notify at different times. Existing implementations may only notify once,
 
 
 
-##  Comment - Ying
+##  Comments
 
-The actual elaboration of the design is a bit terse, please expand them.  Other content relating to data has been discussed in the tasks as well as in the meeting-minutes.  They are good to include to explain why we determine what data is needed. 
+ying: The actual elaboration of the design is a bit terse, please expand them.
 
-1. Please add additional details to the UI and user experience. (component 1) 
+rrk: I think it makes sense that a first version is a bit terse. We can all participate in writing this, yes? ("Version control means never having to say you are sorry.")
+
+ying: Other content relating to data has been discussed in the tasks as well as in the meeting-minutes.  They are good to include to explain why we determine what data is needed. 
+
+rrk: I am not sure about this suggestion. I think that meeting minutes stand by themselves, to represent the discussion that occurred in the meeting. This design document is an attempt to capture my thoughts on the design. I do not feel that I should  or can represent someone else's viewpoint. Anyone can make changes to the design doc if they feel that they made a point in a meeting which is not captured in it.
+
+ying: 1. Please add additional details to the UI and user experience. (component 1) 
    - What does this UI do ?
    - What REST services would this UI require? 
    - Is this UI mobile enabled? web page? etc? 
-2. Please add additional details to the data service. (component 2) 
+
+rrk: I am deliberately not giving much detail to the UI design. UI design is not really in my skill set. For myself, I do apps that showcase data and I have minimal UIs for them. Can someone else take on this job? Or can we find someone to do it?
+
+ying: 2. Please add additional details to the data service. (component 2) 
    - What does this data service do? 
    - Is this the REST services that this UI connects to?
-3. Notification of court date / services (component 3) 
+
+rrk: I have not gotten to designing the REST endpoints yet. The data job is always the same though: CRUD (Create, Retrieve, Update, Delete). The answer to the second question is yes.
+
+ying: 3. Notification of court date / services (component 3) 
    - Is this a cron job? or is this service triggered when? 
    - If this is a cron job, then how often would this run? 
 
-4. Data details.  It seems that the discussion goes back/forth relating to whether we keep data or we don't keep data. 
+rrk: This is an implementation question, and not really something needed in a design document. If we decide, in the design document, that notifications should be go out on a schedule, then an implementer can find any of a number of tools to do that.
+
+ying: 4. Data details.  It seems that the discussion goes back/forth relating to whether we keep data or we don't keep data. 
    - per "Connecting Court Appearances and Phone Numbers" - i think we will be keeping phone data.  I also agree that we don't need to require that the person wanting to be notified for a specific case is related to the case.  Any phone number should be fine.
 
-5. Any particular framework for these tasks ?
+rrkL +1
+
+ying: 5. Any particular framework for these tasks ?
+
+rrk: I am not trying to answer this question yet. 
+

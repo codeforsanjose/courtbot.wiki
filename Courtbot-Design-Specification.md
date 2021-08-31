@@ -39,3 +39,25 @@ This implies that any person can ask to be notified about any case appearance. T
 We can use one of a few or several different providers to send text messages. I would suggest that there no important technical differences between them. The APIs are not complex and there is only so much one can do. Non-technical considerations should probably drive our decision on which texting provider to use.
 
 We can notify at different times. Existing implementations may only notify once, one day before a court appearance date. I think we can do something a little smarter than that, but this is a good MVP design goal.
+
+
+
+##  Comment - Ying
+
+The actual elaboration of the design is a bit terse, please expand them.  Other content relating to data has been discussed in the tasks as well as in the meeting-minutes.  They are good to include to explain why we determine what data is needed. 
+
+1. Please add additional details to the UI and user experience. (component 1) 
+   - What does this UI do ?
+   - What REST services would this UI require? 
+   - Is this UI mobile enabled? web page? etc? 
+2. Please add additional details to the data service. (component 2) 
+   - What does this data service do? 
+   - Is this the REST services that this UI connects to?
+3. Notification of court date / services (component 3) 
+   - Is this a cron job? or is this service triggered when? 
+   - If this is a cron job, then how often would this run? 
+
+4. Data details.  It seems that the discussion goes back/forth relating to whether we keep data or we don't keep data. 
+   - per "Connecting Court Appearances and Phone Numbers" - i think we will be keeping phone data.  I also agree that we don't need to require that the person wanting to be notified for a specific case is related to the case.  Any phone number should be fine.
+
+5. Any particular framework for these tasks ?

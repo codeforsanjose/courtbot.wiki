@@ -52,6 +52,9 @@ ying: Other content relating to data has been discussed in the tasks as well as 
 
 rrk: I am not sure about this suggestion. I think that meeting minutes stand by themselves, to represent the discussion that occurred in the meeting. This design document is an attempt to capture my thoughts on the design. I do not feel that I should  or can represent someone else's viewpoint. Anyone can make changes to the design doc if they feel that they made a point in a meeting which is not captured in it.
 
+ying2: It was a statement about how the data was included.  We probably should include data in the design consideration section 
+
+
 ying: 1. Please add additional details to the UI and user experience. (component 1) 
    - What does this UI do ?
    - What REST services would this UI require? 
@@ -59,17 +62,26 @@ ying: 1. Please add additional details to the UI and user experience. (component
 
 rrk: I am deliberately not giving much detail to the UI design. UI design is not really in my skill set. For myself, I do apps that showcase data and I have minimal UIs for them. Can someone else take on this job? Or can we find someone to do it?
 
+ying2: That is ok. The idea for design doc is to have a vision of how this application should work.  We can hash it out as a team. 
+
+
 ying: 2. Please add additional details to the data service. (component 2) 
    - What does this data service do? 
    - Is this the REST services that this UI connects to?
 
 rrk: I have not gotten to designing the REST endpoints yet. The data job is always the same though: CRUD (Create, Retrieve, Update, Delete). The answer to the second question is yes.
 
+ying2: Ok. We may do: frontend <-> frontend REST <-> backend REST.  This shields the backend REST api to be exposed. But we can think about it. 
+
+
 ying: 3. Notification of court date / services (component 3) 
    - Is this a cron job? or is this service triggered when? 
    - If this is a cron job, then how often would this run? 
 
 rrk: This is an implementation question, and not really something needed in a design document. If we decide, in the design document, that notifications should be go out on a schedule, then an implementer can find any of a number of tools to do that.
+
+ying2: We should decide on the behavior, so that there are enough details for people who want to implement this.  
+
 
 ying: 4. Data details.  It seems that the discussion goes back/forth relating to whether we keep data or we don't keep data. 
    - per "Connecting Court Appearances and Phone Numbers" - i think we will be keeping phone data.  I also agree that we don't need to require that the person wanting to be notified for a specific case is related to the case.  Any phone number should be fine.
@@ -79,4 +91,6 @@ rrkL +1
 ying: 5. Any particular framework for these tasks ?
 
 rrk: I am not trying to answer this question yet. 
+
+ying2: ok. 
 

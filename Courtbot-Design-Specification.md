@@ -6,11 +6,12 @@ The courtbot application has three main functions:
 * allow a person to connect a phone number and a case number and save this connection.
 * find case-connected phone numbers and text information to the phone number one or more times, at pre-determined intervals before a required court appearance.
 
-This application can be implemented as three separate projects. This would give us flexibility in enabling code or implementation re-use. These three projects can be:
+This application can be implemented as four separate projects. This would give us flexibility in enabling code or implementation re-use. These four projects can be:
 
 1. a UI project which connects to REST endpoints,
 2. a data service which vends data via a REST protocol,
-3. a service which checks for proximately scheduled court appearances and initiates notifications via a texting service.
+3. a service which sends texts via a texting service,
+4. a service which stores notification preferences and initiates notifications, connecting the other three services.
 
 ## Court Data Needs
 

@@ -1,49 +1,94 @@
-This courtbot application exists to assist people who need to attend court. It provides timely reminders that help people get to court at the correct time. It may be helpful, if anyone has questions about this document, to edit it, place your questions in the document, save that and create a pull-request from it. Responses can then be made in the pull-request or in the main document.
+This courtbot application exists to assist people who need to attend court in Santa Clara County, California. It will provide timely reminders that help people remember when they need to be at court. Missing a court date generally adds additional burden to a person who may already be in financial distress, so this tool is aiming to improve the chances that a person would show up in court.
 
-The courtbot application has three main functions:
+## Use Case
 
-* connect to the Santa County Court site, at pre-defined intervals, and locally store case calendar information.
-* allow a person to connect a phone number and a case number and save this connection.
-* find case-connected phone numbers and text information to the phone number one or more times, at pre-determined intervals before a required court appearance.
+Basic:
 
-This application can be implemented as four separate projects. This would give us flexibility in enabling code or implementation re-use. These four projects can be:
+* User provides a phone number and a case number to be alerted for via a web form (or text).
+* User is notified via text - alerting them that court date is imminent. The frequency of notification is constant (ie no user customization)
 
-1. a UI project which connects to REST endpoints,
-2. a data service which vends data via a REST protocol,
-3. a service which sends texts via a texting service,
-4. a service which stores notification preferences and initiates notifications, connecting the other three services.
+Nice to have:
 
-## Court Data Needs
+* User may have preferences on when to be notified / and frequency. There will be a limit to the length depending on the data retrieved.
+* User may want to stop notification for the specific case.
+    We may additional provide court location information as part of the text. Links to directions, via car or public transportation.
+
+## Proposed Solution
+
+The application will consists of 4 main components as described below:
+
+* UI frontend
+* Data / REST services
+* Notification scheduler
+* Notifier service
+
+### UI frontend
+Minimal frontend is needed for this application.  This will need to be hosted somewhere and that the connection is secure.  
+- User adds notification by providing data to the frontend.
+  - REST:
+    - Data is passed to the next layer for add (REST / CREATE )
+    - (optional) Data may be validated against Santa Clara county court case data (internal REST)
+  - User receives feedback that the information is received and processed.
+  - User can be notified whether this is a valid case number or not.
+
+Optional enhancements: 
+- User can retrieve notification information and adjust notification frequency
+  - REST:
+    - Data can be retrieved (REST / GET)
+    - Data can be updated. NOTE: phone number + case number combo is the key to the record. (REST / POST)
+- User removes notification by providing data to the frontend. Or as part of the notification to "STOP"
+  - REST:
+    - Data is passed to the next layer for remove (REST / DELETE)
+  - User receives feedback that the information is received and processed.
+
+
+### Data / REST services
+The REST services provided will have a few functions:
+  - CREATE/DELETE/GET: function for case number + phone number data. 
+    - These information will need to be stored in a table.
+    - Additional data may be associated with it - such as frequency of notification etc.
+
+Optional:
+  - POST: function to updated associated data that are retrievable with case and phone number.
+
+#### Data 
+See detailed discussion on data in the original documentation: 
+  - A database storing case number with a phone number is needed.  (REQUESTOR)
+    - NOTE: it is possible that multiple phone numbers can be associated with a case, and that multiple case can be associated with one phone number. 
+  - Optionally, a table storing court calendar data can be made available. (COURT_CAL)
+    - table will need to store: case number -> court date / time 
+    - If this table exists, a job will needs to be setup to ensure data integrity is preserved. In addition, potential uses during detection of change:
+      - if case number moved to later dates/closer dates - information can be used to alert to users that date has changed. (Leverage Notification service) 
+      - if case number no longer exists (ie moved to later dates outside of scanning range? or settled out of court?)- what to alert?
+      - if case status changed?
+      - etc?
+
+### Court Data Source
 
 The court website in Santa Clara County has a REST service behind it which vends data as JSON files. The keys to each court appearance on the calendars consists only of the case numbers, the list of parties and the scheduled time for the court appearance.
 
 Strictly speaking, this service does not require any links to anything but the case number and scheduled time. The name of the parties may be helpful if we have an interface through which someone can locate their case, but this feature is not planned for the current release. On the other hand, we get the parties information with the response no matter what. It is just as easy to store it as not, while the application is not storage-constrained.
 
-It has been brought up that we can decide not to store the court data and only fetch it when we need it. The application would be simpler if it does not store data. It would also mean that we do not need to worry about changes to the court data, such as when court dates are re-scheduled before they occur.
-
-One reason to store the data ourselves, though, is to reduce risk. It is a general principle of engineering that, when one is building a system linked to other systems, constructing things so that a failure in one system immediately leads to a failure in other systems is not a good idea. There are times when data is extremely time dependent, such as stock prices in a stock market or bid information in an auction. Court data is not of this type. Court appearances are, in general, scheduled weeks or sometimes months in advance.
-
-Another reason is that, because of how court appearances are scheduled, we do not have to worry about court dates being changed. In general, court appearances are only scheduled at other court appearances. Before an arrested person is arraigned, there is no scheduled court data as such. But there is also no case number before arraignment. At an arraignment, a subsequent court appearance is scheduled. Also, I believe that a court will only schedule one court appearance at a time. It may be known that several court appearances are needed, but the date and time of each one is only set at a court appearance. So the court calendar is, in general, only added to. 
-
-Also, it is easy to write code which looks at a newly observed court appearance on the calendar and determines, in the stored data, if this case number was seen to have scheduled at another future time. One then conforms that the previously observed court appearance date does not appear in the newly fetched calendar, whereupon one can delete the previously observed court appearance date and store the newly fetched court appearance date.
-
-## Connecting Court Appearances and Phone Numbers
-
-All that is needed here is that we connect a scheduled court appearance with a phone number. We do not need any other information about the person requesting a notification and, since any information we would collect about the requester would be PII (Personally Identifiable Information), it is better to not collect it.
-
-We do need to keep the phone number and we can do that securely. See this [OWASP Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) on storing passwords. We can use the same techniques to store the phone number after it has been salted and peppered to ensure that it can be stored safely and retrieved when needed.
-
-This implies that any person can ask to be notified about any case appearance. This may not be within our goals, but I cannot think of any reasons we should be bothered by this. The court appearance information is completely public and so notifying any person about any court date does not impinge upon any rights to privacy.
-
-## Notifications of Court Appearances
-
-We can use one of a few or several different providers to send text messages. I would suggest that there no important technical differences between them. The APIs are not complex and there is only so much one can do. Non-technical considerations should probably drive our decision on which texting provider to use.
-
-We can notify at different times. Existing implementations may only notify once, one day before a court appearance date. I think we can do something a little smarter than that, but this is a good MVP design goal.
+### Notification services 
+The notification service includes all functions to notify the user when a court date is imminent.
+* A script / job / service needs to determine which case needs to be notified base on date criteria
+** This can be calculated via the live court calendar data or against the existing database (COURT_CAL)
+** This calculation might be done via database joins. (REQUESTOR join COURT_CAL on case number & date)
+* This sends a text to the number associated with case that needs to be notified.
+* On sending of a text.
+** (optional) Can be an opportunity to store additional data to indicate notified, or previous status.
 
 
+### Open questions
+* Deployment.
+* Court cases may have multiple hearings - Do we need a function to purge?
+* What do we do when court dates changes? (say if we notified that case is happening in 2 days, then case date change to 5 days later - outside of the range we did not evaluate). This would be confusing to the user.
+* FYI any user can request notification of anyone's court dates. This is not disallowed, or even noticed, by this app.
+* See [OWASP Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) for how to store phone numbers and other PII securely.
 
-##  Comments
+## Comments
+
+(Ying's version of this document has been merged in after these comments were provided.)
 
 ying: The actual elaboration of the design is a bit terse, please expand them.
 

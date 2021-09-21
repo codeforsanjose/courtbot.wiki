@@ -1,4 +1,4 @@
-This document is based off the original document: https://github.com/codeforsanjose/courtbot/wiki/Courtbot-Design-Specification - but to include additional detailed content. 
+To be deleted soon, as all content (IMHO) has been moved into the 'Court Bot Design Spec' document itself.
 
 ## Overview
 This is for the Santa Clara County court system.  This courtbot application exists to assist people who need to attend court. It will provide timely reminders that help people remember when they need to be at court. Missing a court date generally adds additional burden to a person who may already be in financial distress, so this tool is aiming to improve the likely chances that a person would show up in court.
